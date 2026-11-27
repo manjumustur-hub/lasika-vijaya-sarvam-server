@@ -20,6 +20,27 @@ const db = admin.firestore();
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 
+app.get("/", (_req, res) => {
+  res.status(200).send(`
+    <!DOCTYPE html>
+    <html lang="kn">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>LASIKA VIJAYA</title>
+    </head>
+    <body style="font-family:Arial;text-align:center;padding:40px">
+      <h1>ಲಸಿಕಾ ವಿಜಯ</h1>
+      <h2>LASIKA VIJAYA</h2>
+      <p>Shahena Banu - Kannada AI Calling</p>
+      <h3 style="color:green">SERVER LIVE</h3>
+      <p>Firebase and Sarvam Bridge</p>
+      <a href="/health">Check Server Health</a>
+    </body>
+    </html>
+  `);
+});
+
 const PORT = Number(process.env.PORT || 8080);
 const SARVAM_BASE = "https://apps.sarvam.ai/api/scheduling/v1";
 const orgId = process.env.SARVAM_ORG_ID;
